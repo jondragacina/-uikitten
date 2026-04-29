@@ -177,6 +177,83 @@ return (
                   </Button>
                   </View>
               </Card>
+
+             <Card style={styles.card}>
+  <Text category='h6' style={styles.sectionTitle}>
+    5. Modal i thjeshtë
+  </Text>
+
+  <Button onPress={() => setModalVisible(!modalVisible)}>
+    {modalVisible ? 'Mbyll Modal' : 'Hap Modal'}
+  </Button>
+
+  {modalVisible && (
+    <View style={styles.fakeModal}>
+      <Text category='h6' style={styles.spaceBottom}>
+        Kjo është një modal i thjeshtë
+      </Text>
+
+      <Text style={styles.spaceBottom}>
+        Kjo mënyrë është më stabile në këtë shembull
+      </Text>
+
+      <Button size='small' onPress={() => setModalVisible(false)}>
+        Mbylle
+      </Button>
+    </View>  
+  )}
+</Card>
+
+<Card style={styles.card}>
+  <Text category='h6' style={styles.sectionTitle}>
+    6.Progres Bar
+  </Text>
+
+  <Text>Progresi i kursit: {progress}%</Text>
+
+<View style={styles.progressContainer}>
+  <View style={[styles.progressFill, { width: `${progress}%` }]}></View>
+</View>
+
+
+<View style={{marginTop: 12}}>
+  <Button
+  size='small'
+  onPress={() => setProgress(prev => Math.min(prev + 10, 100))}
+  >
+    Rrit Progresin
+
+  </Button>
+
+</View>
+</Card>
+
+<Card style={styles.card}>
+  <Text category='h6' style={styles.sectionTitle}>
+    7. Lista e studentëve
+  </Text>
+
+  <List
+  data={students}
+  renderItem={renderStudentItem}
+  style={{maxHeight: 220}}>
+
+  </List>
+</Card>
+
+
+<Card style={styles.card}>
+  <Text category='h6' style={styles.sectionTitle}>
+    8. Data preview
+  </Text>
+
+
+  <Text>Emri: {name || '-'}</Text>
+  <Text>Email: {email || '-'}</Text>
+  <Text>Termat: {accepted ? 'Pranuar' : 'Nuk eshte pranuar'}</Text>
+  <Text>Kursi: {selectCourse}</Text>
+
+</Card>
       </ScrollView>
     </Layout>
   </ApplicationProvider>
@@ -208,5 +285,34 @@ const styles = StyleSheet.create({
   },
   buttonGroup: {
     gap: 10,
+  },
+
+  button: {
+    marginBottom: 10,
+  },
+
+
+  fakeModal: {
+    marginTop: 20,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    backgroundColor: '#fff',
+
+  },
+
+  progressContainer: {
+    height: 12,
+    backgroundColor: '#eee',
+    borderRadius: 6,
+    overflow: 'hidden',
+    marginTop: 10,
+  },
+
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#4CAF50',
+    borderRadius: 6,
   },
 });
